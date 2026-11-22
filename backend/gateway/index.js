@@ -1,6 +1,7 @@
 import express from "express";
 import dotenv from "dotenv"
 import morgan from "morgan";
+import proxy from "express-http-proxy";
 
 const app = express();
 dotenv.config();
@@ -9,6 +10,7 @@ dotenv.config();
 app.use(express.json());
 app.use(express.urlencoded({extended: true}))
 app.use(morgan("dev"))
+app.use( "/auth", proxy( process.env.AUTH_SERVICE_URL ))
 
 const PORT = process.env.PORT || 8000;
 
