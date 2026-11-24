@@ -1,6 +1,7 @@
 import { getAuth } from "firebase-admin/auth";
 import User from "../models/user.model.js";
 import app from "../config/firebase.js";
+import redis from "../../../shared/redis/redis.js";
 
 export const login = async (req, res) => {
   try {
@@ -22,6 +23,13 @@ export const login = async (req, res) => {
     }
 
     const sessionId = crypto.randomUUID();
+
+    await redis.set(`sessionId:${sessionId}`, JSON.stringify({
+      userId: user._id,
+      name: user.name,
+      email: user.email,
+      avatar: user.avatar,
+     }), "EX", 60 * 60 * 24 * 7); // 7 days expiration
 
     res.cookie("session", sessionId, {
       httpOnly: true,
