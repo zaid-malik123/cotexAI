@@ -2,15 +2,22 @@ import express from "express";
 import dotenv from "dotenv"
 import morgan from "morgan";
 import proxy from "express-http-proxy";
+import cors from "cors";
+import cookieParser from "cookie-parser";
 
 const app = express();
 dotenv.config();
-
-
+app.use(cors({
+  origin: process.env.FRONTEND_URL,
+  credentials: true
+}));
+app.use(cookieParser())
 app.use(express.json());
 app.use(express.urlencoded({extended: true}))
 app.use(morgan("dev"))
 app.use( "/auth", proxy( process.env.AUTH_SERVICE_URL ))
+
+
 
 const PORT = process.env.PORT || 8000;
 

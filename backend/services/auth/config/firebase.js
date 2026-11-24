@@ -1,4 +1,4 @@
-import serviceAccount from "../serviceAccountKey.json" with { assert: { type: "json" } };
+import serviceAccount from "../serviceAccountKey.json" with { type: "json" };
 import { initializeApp, cert } from "firebase-admin";
 
 const app = initializeApp({

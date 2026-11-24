@@ -3,6 +3,8 @@ import dotenv from "dotenv"
 import morgan from "morgan";
 import connectDb from "./config/db.js";
 
+import authRoutes from "./routes/auth.routes.js";
+
 const app = express();
 dotenv.config();
 
@@ -10,6 +12,8 @@ dotenv.config();
 app.use(express.json());
 app.use(express.urlencoded({extended: true}))
 app.use(morgan("dev"))
+
+app.use("/", authRoutes);
 
 const PORT = process.env.PORT || 8001;
 
