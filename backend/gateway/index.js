@@ -4,6 +4,8 @@ import morgan from "morgan";
 import proxy from "express-http-proxy";
 import cors from "cors";
 import cookieParser from "cookie-parser";
+import { authMiddleware } from "./middleware/auth.middleware.js";
+import { getUserProfile } from "./controller/user.controller.js";
 
 const app = express();
 dotenv.config();
@@ -17,7 +19,7 @@ app.use(express.urlencoded({extended: true}))
 app.use(morgan("dev"))
 app.use( "/auth", proxy( process.env.AUTH_SERVICE_URL ))
 
-
+app.get("/me", authMiddleware, getUserProfile)
 
 const PORT = process.env.PORT || 8000;
 
