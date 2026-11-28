@@ -44,3 +44,19 @@ export const login = async (req, res) => {
     res.status(500).json({ error: "Internal server error" });
   }
 };
+
+export const logout = async ( req, res ) => {
+  try {
+    const sessionId = req.cookies.session;
+
+    if (sessionId) {
+      await redis.del(`sessionId:${sessionId}`);
+      res.clearCookie("session");
+    }
+
+    return res.status(200).json({ message: "Logout successful" });
+  } catch (error) {
+    console.error("Error during logout:", error);
+    res.status(500).json({ error: "Internal server error" });
+  }
+}
