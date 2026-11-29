@@ -17,9 +17,9 @@ app.use(cookieParser())
 app.use(express.json());
 app.use(express.urlencoded({extended: true}))
 app.use(morgan("dev"))
-app.use( "/auth", proxy( process.env.AUTH_SERVICE_URL ))
+app.use( "/api/auth", proxy( process.env.AUTH_SERVICE_URL ))
 
-app.get("/me", authMiddleware, getUserProfile)
+app.get("/api/me", authMiddleware, getUserProfile)
 
 const PORT = process.env.PORT || 8000;
 
