@@ -23,7 +23,7 @@ app.get("/", (req, res) => {
     })
 })
 
-app.listen(PORT, () => {
+app.listen(PORT, async () => {
     console.log(`Auth is running on ${PORT}`)
-    connectDb()
+    await connectDb();
 })
