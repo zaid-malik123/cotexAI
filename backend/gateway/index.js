@@ -6,6 +6,7 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 import { authMiddleware } from "./middleware/auth.middleware.js";
 import { getUserProfile } from "./controller/user.controller.js";
+import { setProxyHeaders } from "./utils/proxyHeader.js";
 
 const app = express();
 dotenv.config();
@@ -18,6 +19,7 @@ app.use(express.json());
 app.use(express.urlencoded({extended: true}))
 app.use(morgan("dev"))
 app.use( "/api/auth", proxy( process.env.AUTH_SERVICE_URL ))
+app.use( "/api/chat", setProxyHeaders(process.env.CHAT_SERVICE_URL))
 
 app.get("/api/me", authMiddleware, getUserProfile)
 
