@@ -5,7 +5,7 @@ const conversationSchema = new mongoose.Schema({
 
     title: {
         type: String,
-        required: true
+        default: "New Chat"
     },
 
     userId: {
@@ -13,7 +13,7 @@ const conversationSchema = new mongoose.Schema({
         ref: "User",
         required: true
     }
-    
+
 }, { timestamps: true });
 
 const Conversation = mongoose.model("Conversation", conversationSchema);
